@@ -102,6 +102,7 @@
     "{{name}} failed: {{error}}": "{{name}} failed: {{error}}",
     "{{name}} stops processing requests, including on channels that added it.": "{{name}} stops processing requests, including on channels that added it.",
     "{{name}}: {{reason}}": "{{name}}: {{reason}}",
+    "{{on}} of {{total}} on": "{{on}} of {{total}} on",
     "{{operation}} (ID: {{id}})": "{{operation}} (ID: {{id}})",
     "{{percent}}% OFF": "{{percent}}% OFF",
     "{{percent}}% used": "{{percent}}% used",
@@ -1572,6 +1573,7 @@
     "Connect to New API model services with support for multiple task plugins": "Connect to New API model services with support for multiple task plugins",
     "Connect to OpenAI models deployed on Azure": "Connect to OpenAI models deployed on Azure",
     "Connect to OpenAI Sora video generation services": "Connect to OpenAI Sora video generation services",
+    "Connect to OpenCode Go curated coding models": "Connect to OpenCode Go curated coding models",
     "Connect to Perplexity model services": "Connect to Perplexity model services",
     "Connect to self-hosted models served by SGLang": "Connect to self-hosted models served by SGLang",
     "Connect to self-hosted models served by vLLM": "Connect to self-hosted models served by vLLM",
@@ -4603,6 +4605,7 @@
     "OpenAI, Anthropic, etc.": "OpenAI, Anthropic, etc.",
     "OpenAI, Anthropic, Google, etc.": "OpenAI, Anthropic, Google, etc.",
     "OpenAIMax": "OpenAIMax",
+    "OpenCode Go": "OpenCode Go",
     "OpenRouter": "OpenRouter",
     "opens in an external client. Trigger it from the sidebar or API key actions to launch the configured application.": "opens in an external client. Trigger it from the sidebar or API key actions to launch the configured application.",
     "Operate channels": "Operate channels",
@@ -5026,6 +5029,7 @@
     "Plugin login failed: {{error}}": "Plugin login failed: {{error}}",
     "Plugin metadata": "Plugin metadata",
     "Plugin metadata contains an unknown field \"{{field}}\". If this plugin was downloaded from the official marketplace, it may require a newer version of new-api. Try updating new-api and installing the plugin again.": "Plugin metadata contains an unknown field \"{{field}}\". If this plugin was downloaded from the official marketplace, it may require a newer version of new-api. Try updating new-api and installing the plugin again.",
+    "Plugin routes": "Plugin routes",
     "Plugin sandbox": "Plugin sandbox",
     "Plugin saved, activation required": "Plugin saved, activation required",
     "Plugin setting updated": "Plugin setting updated",
@@ -7816,8 +7820,6 @@
     "Zhipu": "Zhipu",
     "Zhipu GLM": "Zhipu GLM",
     "Zhipu V4": "Zhipu V4",
-    "Zoom": "Zoom",
-    "Plugin routes": "Plugin routes",
-    "{{on}} of {{total}} on": "{{on}} of {{total}} on"
+    "Zoom": "Zoom"
   }
 }

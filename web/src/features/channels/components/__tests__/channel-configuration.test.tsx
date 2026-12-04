@@ -233,7 +233,7 @@ function useWideScreen() {
   } as DOMRect)
 }
 
-test('changing built-in providers updates server-provided URL placeholders without replacing the draft address', async () => {
+test('changing built-in providers prefills the default address and keeps a typed draft', async () => {
   const user = userEvent.setup()
   render(<ConfigurationHarness />)
   await user.click(screen.getByRole('option', { name: /^DeepSeek / }))
@@ -244,7 +244,8 @@ test('changing built-in providers updates server-provided URL placeholders witho
       'https://deepseek.server.example'
     )
   )
-  expect(address).toHaveValue('')
+  expect(address).toHaveValue('https://deepseek.server.example')
+  await user.clear(address)
   await user.type(address, 'https://custom.example')
 
   await user.click(screen.getByRole('button', { name: 'Change provider' }))
@@ -1138,7 +1139,7 @@ test.each(['create', 'edit'] as const)(
         expect.objectContaining({
           type: 45,
           key: 'test-key',
-          base_url: 'https://ark.cn-beijing.volces.com',
+          base_url: 'https://volcengine.server.example',
         }),
         expect.anything()
       )
@@ -1998,12 +1999,15 @@ test('model configuration replaces the selected-count badge at the right of the 
   const configure = within(models).getByRole('button', {
     name: 'Configure Models',
   })
-  expect(configure.parentElement).toHaveClass(
+  const buttonRow = configure.parentElement!
+  expect(buttonRow).toHaveClass('flex', 'items-center', 'gap-2')
+  expect(buttonRow.parentElement).toHaveClass(
     'flex',
     'items-start',
     'justify-between'
   )
   expect(configure).toHaveClass('shrink-0')
+  expect(within(models).getByRole('button', { name: 'Clear All' })).toBeEnabled()
   expect(
     configure.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING
   ).toBeTruthy()

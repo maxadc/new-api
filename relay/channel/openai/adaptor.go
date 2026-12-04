@@ -247,6 +247,24 @@ func (a *Adaptor) SetupRequestHeader(c *gin.Context, header *http.Header, info *
 			header.Set("X-OpenRouter-Title", "New API")
 		}
 	}
+	if info.ChannelType == constant.ChannelTypeOpenCodeGo {
+		// OpenCode Go 拒绝缺少 x-opencode-session 的对话类请求，并按该稳定会话做路由亲和与提示词缓存；
+		// 还要求客户端自报 User-Agent，不接受泛型 HTTP 库标识。见 https://opencode.ai/v2/docs/console/go
+		// 客户端自带会话时透传，否则按访问令牌回退：同一令牌稳定，不同令牌隔离会话。
+		session := ""
+		if c != nil && c.Request != nil {
+			session = strings.TrimSpace(c.Request.Header.Get("x-opencode-session"))
+		}
+		if session == "" {
+			if info.TokenId > 0 {
+				session = fmt.Sprintf("new-api-token-%d", info.TokenId)
+			} else {
+				session = "new-api-shared-session"
+			}
+		}
+		header.Set("x-opencode-session", session)
+		header.Set("User-Agent", "new-api/1.0 (+https://github.com/QuantumNous/new-api)")
+	}
 	return nil
 }
 

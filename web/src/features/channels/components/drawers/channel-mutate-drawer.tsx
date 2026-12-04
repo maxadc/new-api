@@ -956,6 +956,18 @@ export function ChannelMutateDrawer({
           )?.label
           form.setValue('name', label ? t(label) : `#${target.type}`)
         }
+        // Newly added channel: prefill the built-in default address so the
+        // form shows the upstream it will actually use; the backend applies
+        // the same default when the field is left empty.
+        if (!isEditing && !form.getValues('base_url')?.trim()) {
+          const defaultBaseURL = defaultBaseURLs?.[target.type]
+          if (defaultBaseURL) {
+            form.setValue('base_url', defaultBaseURL, {
+              shouldDirty: true,
+              shouldValidate: true,
+            })
+          }
+        }
       }
       setProviderTarget(target)
       setChoosingProvider(false)
@@ -968,6 +980,7 @@ export function ChannelMutateDrawer({
       form,
       t,
       taskPluginOptionsQuery.data,
+      defaultBaseURLs,
     ]
   )
   // The plugin author proposes the destination host once a default is
@@ -3357,21 +3370,33 @@ export function ChannelMutateDrawer({
                         {t(FIELD_DESCRIPTIONS.MODELS)}
                       </FormDescription>
                     </div>
-                    <Button
-                      type='button'
-                      variant='outline'
-                      size='sm'
-                      onClick={() => setModelConfiguration({})}
-                      disabled={
-                        currentModelsArray.length === 0 &&
-                        !pluginExtensions.some(
-                          (plugin) => plugin.models.length > 0
-                        )
-                      }
-                    >
-                      <Settings className='mr-2 h-4 w-4' aria-hidden='true' />
-                      {t('Configure Models')}
-                    </Button>
+                    <div className='flex items-center gap-2'>
+                      <Button
+                        type='button'
+                        variant='ghost'
+                        size='sm'
+                        onClick={handleClearModels}
+                        disabled={currentModelsArray.length === 0}
+                      >
+                        <Eraser className='mr-2 h-4 w-4' aria-hidden='true' />
+                        {t('Clear All')}
+                      </Button>
+                      <Button
+                        type='button'
+                        variant='outline'
+                        size='sm'
+                        onClick={() => setModelConfiguration({})}
+                        disabled={
+                          currentModelsArray.length === 0 &&
+                          !pluginExtensions.some(
+                            (plugin) => plugin.models.length > 0
+                          )
+                        }
+                      >
+                        <Settings className='mr-2 h-4 w-4' aria-hidden='true' />
+                        {t('Configure Models')}
+                      </Button>
+                    </div>
                   </div>
                   <FormControl>
                     <MultiSelect
@@ -3667,16 +3692,6 @@ export function ChannelMutateDrawer({
                 >
                   <Copy className='mr-2 h-4 w-4' aria-hidden='true' />
                   {t('Copy All')}
-                </Button>
-                <Button
-                  type='button'
-                  variant='ghost'
-                  size='sm'
-                  onClick={handleClearModels}
-                  disabled={currentModelsArray.length === 0}
-                >
-                  <Eraser className='mr-2 h-4 w-4' aria-hidden='true' />
-                  {t('Clear All')}
                 </Button>
               </div>
               {prefillGroups.length > 0 && (
